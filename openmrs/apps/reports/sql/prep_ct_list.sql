@@ -54,6 +54,7 @@ INNER JOIN (
 INNER JOIN obs next_appt
     ON next_appt.person_id = p.patient_id
    AND next_appt.concept_id = 3752
+   AND next_appt.obs_group_id = latest_prep.obs_id
    AND next_appt.voided = 0
    AND next_appt.obs_datetime = latest_prep.obs_datetime
    AND next_appt.value_datetime > '#endDate#'
@@ -63,7 +64,8 @@ INNER JOIN obs next_appt
 ===================================================== */
 LEFT JOIN (
     SELECT o1.person_id,
-           o1.value_coded
+           o1.value_coded,
+           o1.obs_group_id
     FROM obs o1
     INNER JOIN (
         SELECT person_id,
@@ -80,6 +82,7 @@ LEFT JOIN (
       AND o1.voided = 0
 ) prep_option
     ON prep_option.person_id = p.patient_id
+    AND prep_option.obs_group_id = latest_prep.obs_id
 
 /* =====================================================
    4. Latest exclusion (as-of endDate)

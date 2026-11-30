@@ -1,4 +1,4 @@
-SELECT DISTINCT
+SELECT
     pi.identifier AS patientIdentifier,
     CONCAT(pn.given_name,' ',pn.family_name) AS patientName,
     TIMESTAMPDIFF(YEAR, per.birthdate, CAST('#endDate#' AS DATE)) AS Age,

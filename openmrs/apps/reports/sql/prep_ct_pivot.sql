@@ -62,6 +62,7 @@ FROM
         INNER JOIN obs next_appt
             ON next_appt.person_id = p.patient_id
            AND next_appt.concept_id = 3752
+           AND next_appt.obs_group_id = latest_prep.obs_id
            AND next_appt.voided = 0
            AND next_appt.obs_datetime = latest_prep.obs_datetime
            AND next_appt.value_datetime > '#endDate#'
@@ -158,6 +159,7 @@ FROM
         INNER JOIN obs next_appt
             ON next_appt.person_id = p.patient_id
            AND next_appt.concept_id = 3752
+           AND next_appt.obs_group_id = latest_prep.obs_id
            AND next_appt.voided = 0
            AND next_appt.obs_datetime = latest_prep.obs_datetime
            AND next_appt.value_datetime > '#endDate#'
