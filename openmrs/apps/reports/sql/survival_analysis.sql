@@ -25,25 +25,17 @@ SELECT
         LIMIT 1
     ) AS "Patient name",
 
+    /* Attributes 33 and 32 are sometimes entered the wrong way round, so each value is */
+    /* classified by content: date-like text is the date of birth, anything else is sex. */
     COALESCE(
-        (
-            SELECT NULLIF(TRIM(pa.value), '')
-            FROM person_attribute pa
-            WHERE pa.person_id = c.person_id AND pa.person_attribute_type_id = 33 AND pa.voided = 0
-            ORDER BY pa.date_created DESC, pa.person_attribute_id DESC
-            LIMIT 1
-        ),
+        CASE WHEN c.attr33 REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}' THEN NULL ELSE c.attr33 END,
+        CASE WHEN c.attr32 REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}' THEN NULL ELSE c.attr32 END,
         p.gender
     ) AS "Sex",
 
     COALESCE(
-        LEFT((
-            SELECT NULLIF(TRIM(pa.value), '')
-            FROM person_attribute pa
-            WHERE pa.person_id = c.person_id AND pa.person_attribute_type_id = 32 AND pa.voided = 0
-            ORDER BY pa.date_created DESC, pa.person_attribute_id DESC
-            LIMIT 1
-        ), 10),
+        CASE WHEN c.attr32 REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}' THEN LEFT(c.attr32, 10) END,
+        CASE WHEN c.attr33 REGEXP '^[0-9]{4}-[0-9]{2}-[0-9]{2}' THEN LEFT(c.attr33, 10) END,
         CAST(p.birthdate AS CHAR)
     ) AS "Date of birth",
 
@@ -500,7 +492,21 @@ FROM (
         a.person_id,
         a.encounter_id,
         CAST(a.value_datetime AS DATE) AS art_start,
-        DATE_ADD(CAST(a.value_datetime AS DATE), INTERVAL 12 MONTH) AS month12
+        DATE_ADD(CAST(a.value_datetime AS DATE), INTERVAL 12 MONTH) AS month12,
+        (
+            SELECT NULLIF(TRIM(pa.value), '')
+            FROM person_attribute pa
+            WHERE pa.person_id = a.person_id AND pa.person_attribute_type_id = 33 AND pa.voided = 0
+            ORDER BY pa.date_created DESC, pa.person_attribute_id DESC
+            LIMIT 1
+        ) AS attr33,
+        (
+            SELECT NULLIF(TRIM(pa.value), '')
+            FROM person_attribute pa
+            WHERE pa.person_id = a.person_id AND pa.person_attribute_type_id = 32 AND pa.voided = 0
+            ORDER BY pa.date_created DESC, pa.person_attribute_id DESC
+            LIMIT 1
+        ) AS attr32
     FROM obs a
     WHERE a.concept_id = 2249
           AND a.voided = 0
