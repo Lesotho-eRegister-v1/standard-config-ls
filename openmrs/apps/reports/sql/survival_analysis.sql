@@ -17,6 +17,14 @@ SELECT
         LIMIT 1
     ) AS "Unique ART Number",
 
+    (
+        SELECT TRIM(CONCAT_WS(' ', pn.given_name, pn.middle_name, pn.family_name))
+        FROM person_name pn
+        WHERE pn.person_id = c.person_id AND pn.voided = 0
+        ORDER BY pn.preferred DESC, pn.date_created DESC, pn.person_name_id DESC
+        LIMIT 1
+    ) AS "Patient name",
+
     COALESCE(
         (
             SELECT NULLIF(TRIM(pa.value), '')
