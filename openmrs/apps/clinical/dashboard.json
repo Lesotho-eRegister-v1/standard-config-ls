@@ -1,358 +1,478 @@
-{  
-    "general":{  
-        "translationKey":"DASHBOARD_TAB_GENERAL_KEY",
-        "displayByDefault":true,
-        "maxRecentlyViewedPatients":10,
-        "sections":{  
-            "patientInformation":{  
-                "translationKey":"DASHBOARD_TITLE_PATIENT_INFORMATION_KEY",
-                "type":"patientInformation",
-                "displayOrder":0,
-                "ageLimit":100,
-                "patientAttributes":[],
-                "additionalPatientIdentifiers": [],
-                "addressFields":[  
+{
+    "general": {
+        "translationKey": "DASHBOARD_TAB_GENERAL_KEY",
+        "displayByDefault": true,
+        "maxRecentlyViewedPatients": 10,
+        "sections": {
+            "patientInformation": {
+                "translationKey": "DASHBOARD_TITLE_PATIENT_INFORMATION_KEY",
+                "type": "patientInformation",
+                "displayOrder": 0,
+                "ageLimit": 100,
+                "patientAttributes": [
+                    "occupation",
+                    "isMarried",
+                    "extraAddressInfo",
+                    "primaryRelative" 
+                ],
+                "addressFields": [
                     "address1",
                     "address2",
                     "cityVillage",
-                    "countyDistrict"
+                    "countryDistrict"
                 ]
             },
-            "allergies": {
-                "type":"allergies",
-                "displayOrder": 2
-            },
-            "forms-v2-react": {
-                "type": "formsV2React",
-                "displayOrder": 17,
-                "dashboardConfig": {
-                    "title": null,
-                    "maximumNoOfVisits": 10,
-                    "showEditForActiveEncounter": true
-                },
-                "translationKey": "Observation Forms"
-            },
-            "diagnosis":{
-                "translationKey":"DASHBOARD_TITLE_DIAGNOSIS_KEY",
-                "type":"diagnosis",
-                "showCertainty":true,
-                "showOrder":true,
-                "showDetailsButton":true,
-                "displayOrder":1
-            },
-            "navigationLinksControl":{  
-                "translationKey":"DASHBOARD_TITLE_NAVIGATION_LINKS_CONTROL_KEY",
-                "type":"navigationLinksControl",
-                "displayOrder":2,
-                "showLinks":[  
+            "navigationLinksControl": {
+                "translationKey": "DASHBOARD_TITLE_NAVIGATION_LINKS_CONTROL_KEY",
+                "type": "navigationLinksControl",
+                "displayOrder": 2,
+                "showLinks": [
                     "home",
                     "visit",
                     "registration",
-                    "inpatient",
                     "enrolment",
-                    "visitAttribute",
-                    "labEntry"
+                    "visitAttribute"
                 ]
             },
-            "disposition":{  
-                "translationKey":"DASHBOARD_TITLE_DISPOSITION_KEY",
-                "showDetailsButton":true,
-                "type":"disposition",
-                "numberOfVisits":1,
-                "displayOrder":16
+            "tuberculosis": {
+                "title": "Tuberculosis Follow Up",
+                "type": "tuberculosis",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "Tuberculosis Followup Template"
+                    ],
+                    "numberOfVisits": 5
+                }
             },
-            "treatments":{  
-                "translationKey":"DASHBOARD_TITLE_TREATMENTS_KEY",
-                "type":"treatment",
+            "viralloadmonitoring": {
+                "translationKey": "Viral Load Monitoring",
+                "type": "viralloadmonitoring",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
                 "displayOrder": 4,
-                "dashboardConfig":{  
-                    "showFlowSheet":true,
-                    "showListView":true,
-                    "showRoute":true,
-                    "showDrugForm":true,
-                    "numberOfVisits":5,
-                    "showOtherActive":true,
-                    "showDetailsButton":true
-                },
-                "expandedViewConfig":{  
-                    "translationKey":"DASHBOARD_TITLE_TREATMENTS_KEY",
-                    "showFlowSheet":true,
-                    "showListView":true,
-                    "showRoute":true,
-                    "showDrugForm":true,
-                    "numberOfVisits":10,
-                    "showOtherActive":true,
-                    "showDetailsButton":true
-                },
-                "prescriptionPrint":{
-                    "title": "Bahmni",
-                    "header": "Prescriptions",
-                    "logo": "../images/bahmniLogo.png"
-                }
-            },
-            "radiology":{  
-                "translationKey":"DASHBOARD_TITLE_RADIOLOGY_KEY",
-                "type":"radiology",
-                "showDetailsButton":true,
-                "displayOrder":6
-            },
-            "programs":{  
-                "translationKey":"DASHBOARD_TITLE_PROGRAMS_KEY",
-                "type":"programs",
-                "displayOrder":13
-            },
-            "radiologyOrders":{  
-                "orderType":"Radiology Order",
-                "type":"ordersControl",
-                "translationKey":"DASHBOARD_TITLE_RADIOLOGY_ORDERS_KEY",
-                "displayOrder":14,
-                "dashboardConfig":{  
-                    "conceptNames":[  
-                        "Summary"
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIVTC, Viral Load Result",
+                        "HIVTC, Viral Load Data",
+                        "HIVTC, Viral load blood results return date",
+                        "HIVTC, Date VL Result given to patient"
                     ],
-                    "numberOfVisits":4
-                }
-            },
-            "pacs":{  
-                "orderType":"Radiology Order",
-                "type":"pacsOrders",
-                "translationKey":"DASHBOARD_TITLE_PACS_KEY",
-                "displayOrder":11,
-                "dashboardConfig":{  
-                    "pacsImageUrl":"/oviyam2/oviyam?patientID={{patientID}}&accessionNumber={{orderNumber}}",
-                    "numberOfVisits":4
-                }
-            },
-            "labOrdersDisplayControl":{
-                "translationKey":"DASHBOARD_TITLE_LAB_ORDERS_DISPLAY_CONTROL_KEY",
-                "type":"ordersControl",
-                "orderType":"Lab Order",
-                "showDetailsButton":true,
-                "displayOrder":8,
-                "dashboardConfig":{
-                    "conceptNames":[]
+                    "showDetailsButton": true,
+                    "numberOfVisits": 3
                 },
-                "expandedViewConfig":{
-                    "conceptNames":[],
-                    "showDetailsButton":true
-                }
-            },
-            "bacteriologyResults":{  
-                "translationKey":"DASHBOARD_TITLE_BACTERIOLOGY_RESULTS_KEY",
-                "type":"bacteriologyResultsControl",
-                "displayOrder": 20,
-                "scope":"All",
-                "orderType":"",
-                "dashboardConfig":{  
-                    "conceptNames":[  
-                        "BACTERIOLOGY CONCEPT SET"
-                    ]
-                }
-            },
-            "labResults":{  
-                "translationKey":"DASHBOARD_TITLE_LAB_RESULTS_KEY",
-                "type":"labOrders",
-                "displayOrder":5,
-                "dashboardConfig":{  
-                    "title":null,
-                    "numberOfVisits":6,
-                    "showChart":false,
-                    "showTable":true,
-                    "showNormalLabResults": true,
-                    "showCommentsExpanded": true,
-                    "showAccessionNotes": true,
-                    "showDetailsButton":false,
-                    "chartConfig": {
-                        "sortResultColumnsLatestFirst":true,
-                        "groupByPanel":true
-                    }  
-                },
-                "expandedViewConfig":{  
-                    "numberOfVisits":10,
-                    "showChart":true,
-                    "showTable":false,
-                    "chartConfig": {
-                        "sortResultColumnsLatestFirst":true,
-                        "groupByPanel":true
-                    }  
-                }
-            },
-            "basicDetails":{  
-                "translationKey":"DASHBOARD_TITLE_BASIC_DETAILS_KEY",
-                "type":"observation",
-                "isObservation":true,
-                "displayOrder":9    ,
-                "dashboardConfig":{  
-                    "conceptNames":[  
-                        "Height (cm)",
-                        "Weight (kg)",
-                        "Body mass index",
-                        "BMI Status"
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "HIVTC, Viral Load Blood drawn date",
+                        "HIVTC, Viral Load Monitoring Type",
+                        "HIVTC, Viral Load Data",
+                        "HIVTC, Viral Load Result",
+                        "HIVTC, Viral load blood results return date",
+                        "HIVTC, Date VL Result given to patient",
+                        "HIVTC, VL Pregnancy Status",
+                        "HIVTC, VL Breastfeeding Status"
                     ],
-                    "displayNameType": "FSN",
-                    "showDetailsButton":true,
-                    "numberOfVisits":2
-                },
-                "expandedViewConfig":{  
-                    "conceptNames":[  
-                        "Height (cm)",
-                        "Weight (kg)",
-                        "Body mass index",
-                        "BMI STATUS"
-                    ],
-                    "numberOfVisits":2,
-                    "scope":"latest",
-                    "showDetailsButton":true,
-                    "displayNameType": "FSN",
-                    "pivotTable":{  
-
-                    }
-                },
-                "hideEmptyDisplayControl": true
+                    "numberOfVisits": 3,
+                    "scope": "latest",
+                    "showDetailsButton": true,
+                    "pivotTable": {}
+                }
             },
-            "flowsheet": {
-                "type": "flowSheet",
-                "title": "Vitals Flow Sheet",
+            "labOrdersControl": {
+                "orderType": "Lab Order",
+                "type": "ordersControl",
+                "title": "Lab Orders",
+                "dashboardConfig": {  
+                   "conceptNames": [
+                        "eRegister Lab Order Number",
+                        "DISA, VL Result [#/vol]", 
+                        "DISA, VL Result [log#/vol]",
+                        "DISA, VL Result (low value)",
+                        "DISA, GeneXpert Result, MTB Result", 
+                        "DISA, GeneXpert Result, Rifampicin", 
+                        "DISA, VL Result Testdate",
+                        "DISA, VL Result Comments",
+                        "DISA, Smear Result, Ziehl Neelsen",
+                        "DISA, Smear Result, Grading",
+                        "DISA, ZN Date",
+                        "DISA, ZN Remarks"
+                        ],
+                   "numberOfVisits": "4",
+                   "showHeader": true,
+                   "obsIgnoreList" : ["Supine"]
+                 } ,
+                "expandedViewConfig": {
+                     "conceptNames": [
+                        "eRegister Lab Order Number",
+                        "DISA, VL Result [#/vol]", 
+                        "DISA, VL Result [log#/vol]",
+                        "DISA, VL Result (low value)",
+                        "DISA, GeneXpert Result, MTB Result" ,
+                        "DISA, GeneXpert Result, Rifampicin", 
+                        "DISA, VL Result Testdate",
+                        "DISA, VL Result Comments",
+                        "HIVTC, VL Pregnancy Status",
+                        "HIVTC, VL Breastfeeding Status",
+                        "DISA, Smear Result, Ziehl Neelsen",
+                        "DISA, Smear Result, Grading",
+                        "DISA, ZN Date",
+                        "DISA, ZN Remarks"
+                        ],
+                      "showHeader": true
+                }
+            },
+            "hivcareandtreatment": {
+                "title": "HIV Care and Treatment Follow Up",
+                "type": "hivcareandtreatment",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIV Treatment and Care Progress Template"
+                    ],
+                    "numberOfVisits": 1
+                }
+            },
+            "labOrderBarcode": {
+                "type": "labOrderBarcode",
+                "translationKey": "DASHBOARD_TITLE_LAB_ORDER_BARCODE_KEY",
+                "dashboardConfig": {
+                    "orderType": "Lab Order",
+                    "conceptName": "eRegister Lab Order Number",
+                    "numberOfVisits": 1
+                }
+            },
+            "hivtestingandcounseling": {
+                "title": "HIV Testing and Counseling",
+                "type": "hivtestingandcounseling",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIV Testing and Counseling Intake Template"
+                    ],
+                    "numberOfVisits": 3
+                }
+            },
+            "htsretesting": {
+                "title": "HTS Retesting",
+                "type": "htsretesting",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIV Testing Services Retesting Template"
+                    ],
+                    "numberOfVisits": 3
+                }
+            },
+            "hivcareandtreatmentintake": {
+                "title": "HIV Care and Treatment Intake",
+                "type": "hivcareandtreatmentintake",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIV Treatment and Care Intake Template",
+                        "HTC, HIV Treatment and Care Intake - Counselor"
+                    ],
+                    "numberOfVisits": 3
+                }
+            },
+            "treatments": {
+                "translationKey": "DASHBOARD_TITLE_TREATMENTS_KEY",
+                "type": "treatment",
+                "displayOrder": 11,
+                "hideEmptyDisplayControl": true,
+                "dashboardConfig": {
+                    "showFlowSheet": true,
+                    "showListView": true,
+                    "showRoute": true,
+                    "showDrugForm": true,
+                    "numberOfVisits": 5,
+                    "showOtherActive": true,
+                    "showDetailsButton": true
+                },
+                "expandedViewConfig": {
+                    "translationKey": "DASHBOARD_TITLE_TREATMENTS_KEY",
+                    "showFlowSheet": true,
+                    "showListView": true,
+                    "showRoute": true,
+                    "showDrugForm": true,
+                    "numberOfVisits": 10,
+                    "showOtherActive": true,
+                    "showDetailsButton": true
+                }
+            },
+            "nutritionalValues": {
+                "translationKey": "DASHBOARD_TITLE_NUTRITIONAL_VALUES_KEY",
+                "type": "nutritionalValues",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "displayOrder": 5,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HEIGHT",
+                        "Weight",
+                        "BMI Data",
+                        "BMI Status Data",
+                        "TB Status",
+                        "TB Suspect signs"
+                    ],
+                    "showDetailsButton": true,
+                    "numberOfVisits": 3
+                },
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "HEIGHT",
+                        "Weight",
+                        "BMI",
+                        "BMI STATUS",
+                        "TB Status",
+                        "TB Suspect signs"
+                    ],
+                    "numberOfVisits": 3,
+                    "scope": "latest",
+                    "showDetailsButton": true,
+                    "pivotTable": {}
+                }
+            },
+            "artSwitchValues": {
+                "translationKey": "ART Treatment Switch",
+                "type": "artSwitchValues",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "displayOrder": 4,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIVTC, Treatment switched date",
+                        "HIVTC, Name of Switched Regimen",
+                        "HIVTC, Reason for treatment switch"
+                    ],
+                    "showDetailsButton": true,
+                    "scope": "latest"
+                },
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "HIVTC, Name of Substituted Regimen"
+                    ],
+                    "numberOfVisits": 1,
+                    "scope": "latest",
+                    "showDetailsButton": true,
+                    "pivotTable": {}
+                }
+            },
+            "artSubstitutionValues": {
+                "translationKey": "ART Treatment Substitution",
+                "type": "artSubstitutionValues",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "displayOrder": 4,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIVTC, Treatment substituted date",
+                        "HIVTC, Name of Substituted Regimen",
+                        "HIVTC, Reason for treatment substitution"
+                    ],
+                    "showDetailsButton": true,
+                    "scope": "latest"
+                },
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "HIVTC, Name of Substituted Regimen"
+                    ],
+                    "numberOfVisits": 1,
+                    "scope": "latest",
+                    "showDetailsButton": true,
+                    "pivotTable": {}
+                }
+            },
+            "artInitiationValues": {
+                "translationKey": "ART Initiation",
+                "type": "artInitiationValues",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "displayOrder": 4,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIVTC, ART start date"
+                    ],
+                    "showDetailsButton": true,
+                    "scope": "initial"
+                },
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "HIVTC, ART start date"
+                    ],
+                    "numberOfVisits": 1,
+                    "showDetailsButton": true,
+                    "pivotTable": {}
+                }
+            },
+            "adherenceValues": {
+                "translationKey": "ART Adherence",
+                "type": "adherenceValues",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "displayOrder": 23,
+                "dashboardConfig": {
+                    "conceptNames": [
+                        "HIVTC, Percentage Adherence",
+                        "HIVTC, ART Treatment Adherence",
+                        "Poor or Fair ART adherence reason"
+                    ],
+                    "showDetailsButton": true,
+                    "numberOfVisits": 3
+                },
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "HIVTC, Percentage Adherence",
+                        "HIVTC, Adherence Total amount taken home",
+                        "HIVTC, Adherence Medication",
+                        "HIVTC, Adherence Pill count",
+                        "HIVTC, Adherence Date ARVs Dispensed",
+                        "HIVTC, Adherence Return Date",
+                        "HIVTC, Adherence Number of Days since refill",
+                        "HIVTC, ART Treatment Adherence",
+                        "Poor or Fair ART adherence reason"
+                    ],
+                    "numberOfVisits": 3,
+                    "scope": "latest",
+                    "showDetailsButton": true,
+                    "pivotTable": {}
+                }
+            },
+            "vitals": {
+                "translationKey": "DASHBOARD_TITLE_VITALS_KEY",
+                "type": "vitals",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
                 "displayOrder": 12,
                 "dashboardConfig": {
-                    "latestCount": "5",
-                    "groupBy": "obstime",
-                    "obsConcepts": [
-                        "Pulse",
-                        "Arterial blood oxygen saturation (pulse oximeter)",
-                        "Respiratory rate",
-                        "Temperature",
-                        "Systolic blood pressure",
-                        "Diastolic blood pressure",
-                        "Body position"
-                    ]
-                },
-                "allFlowSheetDetails": {
-                    "latestCount": "10",
-                    "groupBy": "obstime",
-                    "obsConcepts": [
-                        "Pulse",
-                        "Arterial blood oxygen saturation (pulse oximeter)",
-                        "Respiratory rate",
-                        "Temperature",
-                        "Systolic blood pressure",
-                        "Diastolic blood pressure",
-                        "Body position"
-                    ]
-                }
-            },
-            "historyAndExaminations":{  
-                "translationKey":"DASHBOARD_TITLE_HISTORY_AND_EXAMINATIONS_KEY",
-                "type":"vitals",
-                "isObservation":true,
-                "displayOrder": 10,
-                "dashboardConfig":{  
-                    "showDetailsButton":true,
-                    "conceptNames":[  
-                        "Chief Complaint Record",
-                        "History of present illness",
-                        "Smoking status",
-                        "Consultation Images",
-                        "Consultation Videos"
+                    "showDetailsButton": true,
+                    "conceptNames": [
+                        "Vitals"
                     ],
-                    "numberOfVisits":2
+                    "numberOfVisits": 3
                 },
-                "expandedViewConfig":{
-                    "conceptNames":[
-                        "Chief Complaint Record",
-                        "History of present illness",
-                        "Smoking status",
-                        "Consultation Images",
-                        "Consultation Videos"
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "Vitals"
                     ],
-                    "numberOfVisits":2,
-                    "showDetailsButton":true,
-                    "pivotTable":{  
-
+                    "numberOfVisits": 2,
+                    "showDetailsButton": true,
+                    "pivotTable": {
+                        "numberOfVisits": "10",
+                        "groupBy": "encounters",
+                        "obsConcepts": [
+                            "Weight",
+                            "Vitals"
+                        ],
+                        "drugConcepts": [],
+                        "labConcepts": []
                     }
                 }
             },
-            "visits":{  
-                "translationKey":"DASHBOARD_TITLE_VISITS_KEY",
-                "type":"visits",
-                "displayOrder":7,
-                "dashboardConfig":{  
-                    "title":null,
-                    "maximumNoOfVisits":8,
-                    "groupByVisits":true
+            "secondVitals": {
+                "translationKey": "DASHBOARD_TITLE_SECOND_VITALS_KEY",
+                "type": "second vitals",
+                "isObservation": true,
+                "hideEmptyDisplayControl": true,
+                "displayOrder": 13,
+                "dashboardConfig": {
+                    "showDetailsButton": true,
+                    "conceptNames": [
+                        "Second Vitals"
+                    ],
+                    "numberOfVisits": 2
+                },
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "Second Vitals"
+                    ],
+                    "numberOfVisits": 2,
+                    "showDetailsButton": true,
+                    "pivotTable": {}
                 }
             },
-            "admissionDetails":{  
-                "translationKey":"DASHBOARD_TITLE_ADMISSION_DETAILS_KEY",
-                "type":"admissionDetails",
-                "displayOrder":18,
-                "showDetailsButton":true
+            "historyAndExaminations": {
+                "translationKey": "DASHBOARD_TITLE_HISTORY_AND_EXAMINATIONS_KEY",
+                "type": "vitals",
+                "isObservation": true,
+                "displayOrder": 14,
+                "hideEmptyDisplayControl": true,
+                "dashboardConfig": {
+                    "showDetailsButton": true,
+                    "conceptNames": [
+                        "History and Examination"
+                    ],
+                    "numberOfVisits": 2
+                },
+                "expandedViewConfig": {
+                    "conceptNames": [
+                        "History and Examination"
+                    ],
+                    "numberOfVisits": 2,
+                    "showDetailsButton": true,
+                    "pivotTable": {}
+                }
+            },
+            "visits": {
+                "translationKey": "DASHBOARD_TITLE_VISITS_KEY",
+                "type": "visits",
+                "displayOrder": 3,
+                "dashboardConfig": {
+                    "title": null,
+                    "maximumNoOfVisits": 8,
+                    "groupByVisits": true
+                }
             },
             "conditions": {
-                "translationKey":"CONDITION_LIST_DISPLAY_CONTROL_TITLE",
+                "translationKey": "CONDITION_LIST_DISPLAY_CONTROL_TITLE",
                 "type": "conditionsList",
-                "displayOrder": 3
+                "hideEmptyDisplayControl": true,
+                "displayOrder": 20
             },
             "formsDisplay": {
                 "type": "forms",
-                "displayOrder": 15,
+                "displayOrder": 21,
+                "hideEmptyDisplayControl": true,
                 "dashboardConfig": {
                     "title": null,
                     "maximumNoOfVisits": 10
                 },
-                "formGroup": [ ],
+                "formGroup": [],
                 "translationKey": "DASHBOARD_TITLE_FORMS_DISPLAY_CONTROL_KEY"
+            },
+            "forms-v2-react": {
+                "type": "formsV2React",
+                "displayOrder": 19,
+                "dashboardConfig": {
+                    "title": null,
+                    "maximumNoOfVisits": 10                },
+                "translationKey": "Observation Forms"
             },
             "patientAppointments": {
                 "type": "custom",
-                "displayOrder": 19,
+                "hideEmptyDisplayControl": true,
+                "displayOrder": 22,
                 "config": {
                     "title": "DASHBOARD_TITLE_APPOINTMENTS_KEY",
                     "template": "<patient-appointments-dashboard section='config' patient='patient'></patient-appointments-dashboard>"
                 }
-            },
-            "procedureDisplayControl":{
-                "translationKey":"DASHBOARD_TITLE_PROCEDURE_DISPLAY_CONTROL_KEY",
-                "type":"ordersControl",
-                "orderType":"Procedure Order",
-                "showDetailsButton":true,
-                "displayOrder":21,
-                "dashboardConfig":{
-                    "conceptNames":[]
-                },
-                "expandedViewConfig":{
-                    "conceptNames":[],
-                    "showDetailsButton":true
-                }
-            },
-            "Form 2 Obs To Obs": {
-                "displayType": "Half-Page",
-                "translationKey": "DASHBOARD_TITLE_FORMS2_OBS_TO_OBS_DISPLAY_CONTROL_KEY",
-                "type": "obsToObsFlowSheet",
-                "dashboardConfig": {
-                    "numberOfVisits": 1,
-                    "formNames": [],
-                    "groupByConcept": "",
-                    "isEditable": true,
-                    "conceptNames": []
-                },
-                "expandedViewConfig": {
-                    "formNames": [],
-                    "isEditable": true,
-                    "groupByConcept": "",
-                    "conceptNames": []
-                }
             }
         }
     },
-    "trends":{  
-        "translationKey":"DASHBOARD_TAB_TRENDS_KEY",
-        "maxRecentlyViewedPatients":10,
-        "sections":{  
-            "patientInformation":{  
-                "translationKey":"DASHBOARD_TITLE_PATIENT_INFORMATION_KEY",
-                "type":"patientInformation",
-                "patientAttributes":[  
+    "trends": {
+        "translationKey": "DASHBOARD_TAB_TRENDS_KEY",
+        "displayByDefault": true,
+        "maxRecentlyViewedPatients": 10,
+        "sections": {
+            "patientInformation": {
+                "translationKey": "DASHBOARD_TITLE_PATIENT_INFORMATION_KEY",
+                "type": "patientInformation",
+                "patientAttributes": [
                     "caste",
                     "class",
                     "education",
@@ -364,160 +484,201 @@
                     "RationCard",
                     "familyIncome"
                 ],
-                "addressFields":[  
+                "addressFields": [
                     "address1",
                     "address2",
                     "cityVillage",
-                    "countyDistrict"
+                    "countryDistrict"
                 ],
-                "displayOrder":0
+                "displayOrder": 0
             },
-            "growthChart":{  
-                "type":"observationGraph",
-                "translationKey": "DASHBOARD_TITLE_GROWTH_CHART",
-                "config":{  
-                    "yAxisConcepts":[  
-                        "Weight (kg)"
+            "BP": {
+                "type": "observationGraph",
+                "title": "BP",
+                "hideEmptyDisplayControl": true,
+                "config": {
+                    "yAxisConcepts": [
+                        "Systolic Data",
+                        "Diastolic Data"
                     ],
-                    "referenceData":"growthChartReference.csv",
-                    "numberOfVisits":20
+                    "xAxisConcept": "observationDateTime",
+                    "numberOfVisits": 10
                 },
-                "displayOrder":1
+                "displayOrder": 2
             },
-            "BP":{  
-                "type":"observationGraph",
-                "translationKey": "DASHBOARD_TITLE_BLOOD_PRESSURE",
-                "config":{  
-                    "yAxisConcepts":[  
-                        "Systolic blood pressure",
-                        "Diastolic blood pressure"
-                    ],
-                    "xAxisConcept":"observationDateTime",
-                    "numberOfVisits":10
-                },
-                "displayOrder":2
-            },
-            "weight/BMI":{  
-                "type":"observationGraph",
-                "translationKey": "DASHBOARD_TITLE_WEIGHT_BMI",
-                "config":{  
-                    "yAxisConcepts":[  
-                        "Weight (kg)",
+            "weight/BMI": {
+                "type": "observationGraph",
+                "title": "Weight/BMI",
+                "config": {
+                    "yAxisConcepts": [
+                        "Weight",
                         "BMI"
                     ],
-                    "xAxisConcept":"observationDateTime",
-                    "numberOfVisits":10
+                    "xAxisConcept": "observationDateTime",
+                    "numberOfVisits": 10
                 },
-                "displayOrder":3
+                "displayOrder": 3
             },
-            "diabetes/BloodSugar":{  
-                "type":"observationGraph",
-                "translationKey": "DASHBOARD_TITLE_DIABETES_BLOOD_SUGAR",
-                "config":{  
-                    "yAxisConcepts":[  
-                        "Fasting blood glucose measurement (mg/dL)",
-                        "Serum glucose"
+            "diabetes/BloodSugar": {
+                "type": "observationGraph",
+                "title": "Diabetes/Blood Sugar",
+                "hideEmptyDisplayControl": true,
+                "config": {
+                    "yAxisConcepts": [
+                        "Blood Sugar Fasting",
+                        "Blood Sugar P.P"
                     ],
-                    "xAxisConcept":"observationDateTime",
-                    "numberOfVisits":10
+                    "xAxisConcept": "observationDateTime",
+                    "numberOfVisits": 10
                 },
-                "displayOrder":4
+                "displayOrder": 4
             },
-            "observationGraph":{  
-                "type":"observationGraph",
-                "translationKey": "DASHBOARD_TITLE_PULSE",
-                "config":{  
-                    "yAxisConcepts":[  
-                        "Pulse"
+            "observationGraph": {
+                "type": "observationGraph",
+                "hideEmptyDisplayControl": true,
+                "title": "Pulse",
+                "config": {
+                    "yAxisConcepts": [
+                        "Pulse Data"
                     ],
-                    "xAxisConcept":"observationDateTime",
-                    "numberOfVisits":10
+                    "xAxisConcept": "observationDateTime",
+                    "numberOfVisits": 10
                 },
-                "displayOrder":5
+                "displayOrder": 5
+            },
+            "artadherence": {
+                "type": "observationGraph",
+                "title": "ART Adherence",
+                "hideEmptyDisplayControl": true,
+                "config": {
+                    "yAxisConcepts": [
+                        "HIVTC, Percentage Adherence"
+                    ],
+                    "xAxisConcept": "observationDateTime",
+                    "numberOfVisits": 10
+                },
+                "displayOrder": 3
+            },
+            "viralloadmonitoring": {
+                "type": "observationGraph",
+                "title": "Viral Load Monitoring",
+                "config": {
+                    "yAxisConcepts": [
+                        "HIVTC, Viral Load"
+                    ],
+                    "xAxisConcept": "observationDateTime",
+                    "numberOfVisits": 10
+                },
+                "displayOrder": 1
+            },
+            "diabetes": {
+                "title": "Diabetes",
+                "templateName": "Diabetes, Progress",
+                "type": "diseaseTemplate",
+                "dashboardConfig": {
+                    "showOnly": []
+                },
+                "expandedViewConfig": {
+                    "showDetailsButton": true,
+                    "pivotTable": {
+                        "numberOfVisits": "10",
+                        "groupBy": "visits",
+                        "obsConcepts": [
+                            "Diabetes, Blood Pressure",
+                            "Diabetes, A1C",
+                            "Diabetes, LDL",
+                            "Diabetes, Ulcers on Feet",
+                            "Blood Sugar Fasting",
+                            "Blood Sugar PP"
+                        ],
+                        "labConcepts": [
+                            "RBS",
+                            "FBS",
+                            "PP2BS",
+                            "Hb1AC",
+                            "Creatinine",
+                            "Cholesterol"
+                        ]
+                    }
+                },
+                "displayOrder": 6
             }
         }
     },
-    "patientSummary":{  
-        "translationKey":"DASHBOARD_TAB_PATIENT_SUMMARY_KEY",
-        "maxRecentlyViewedPatients":10,
-        "sections":{  
-            "Bacteriology Concept Set":{  
-                "displayType":"Full-Page",
-                "translationKey":"DASHBOARD_TITLE_BACTERIOLOGY_RESULTS_KEY",
-                "type":"obsToObsFlowSheet",
-                "dashboardConfig":{  
-                    "numberOfVisits":1,
-                    "templateName":"BACTERIOLOGY CONCEPT SET",
-                    "groupByConcept":"Specimen Collection Date",
-                    "conceptNames":[  
+    "patientSummary": {
+        "translationKey": "DASHBOARD_TAB_PATIENT_SUMMARY_KEY",
+        "maxRecentlyViewedPatients": 10,
+        "sections": {
+            "Bacteriology Concept Set": {
+                "displayType": "Full-Page",
+                "translationKey": "DASHBOARD_TITLE_BACTERIOLOGY_RESULTS_KEY",
+                "type": "obsToObsFlowSheet",
+                "dashboardConfig": {
+                    "numberOfVisits": 1,
+                    "templateName": "BACTERIOLOGY CONCEPT SET",
+                    "groupByConcept": "Specimen Collection Date",
+                    "conceptNames": [
                         "Specimen Id"
                     ]
                 },
-                "expandedViewConfig":{  
-                    "templateName":"BACTERIOLOGY CONCEPT SET",
-                    "groupByConcept":"Specimen Collection Date"
+                "expandedViewConfig": {
+                    "templateName": "BACTERIOLOGY CONCEPT SET",
+                    "groupByConcept": "Specimen Collection Date"
                 }
             },
-            "HistoryAndExamination":{  
-                "type":"historyAndExamination",
-                "isObservation":true,
-                "displayType":"Full-Page",
-                "dashboardConfig":{  
-                    "showGroupDateTime":false,
-                    "conceptNames":[
-                        "Chief Complaint Record",
-                        "History of present illness",
-                        "Smoking status",
-                        "Consultation Images",
-                        "Consultation Videos",
+            "HistoryAndExamination": {
+                "type": "historyAndExamination",
+                "isObservation": true,
+                "displayType": "Full-Page",
+                "dashboardConfig": {
+                    "showGroupDateTime": false,
+                    "conceptNames": [
+                        "Chief Complaint Data",
+                        "Examination Notes",
+                        "Smoking History",
+                        "Clief COmplaint Notes",
                         "Blood Pressure"
                     ]
                 },
-                "displayOrder":6,
-                "translationKey":"DASHBOARD_TITLE_HISTORY_AND_EXAMINATIONS_KEY"
+                "displayOrder": 6,
+                "translationKey": "DASHBOARD_TITLE_HISTORY_AND_EXAMINATIONS_KEY"
             },
-            "drugOther":{  
-                "translationKey":"DASHBOARD_TITLE_TREATMENTS_KEY",
-                "type":"drugOrderDetails",
-                "displayType":"Full-Page",
-                "showDetailsButton":true,
-                "displayOrder":24,
-                "dashboardConfig":{  
-                    "showOnlyActive":true,
-                    "drugConceptSet":"All Other Drugs"
+            "drugOther": {
+                "translationKey": "DASHBOARD_TITLE_TREATMENTS_KEY",
+                "type": "drugOrderDetails",
+                "displayType": "Full-Page",
+                "showDetailsButton": true,
+                "displayOrder": 24,
+                "dashboardConfig": {
+                    "showOnlyActive": true,
+                    "drugConceptSet": "All Other Drugs"
                 }
             },
-            "malaria":{  
-                "title":"Malaria",
-                "type":"obsToObsFlowSheet",
-                "displayType":"Full-Page",
-                "displayOrder":26,
-                "dashboardConfig":{
-                    "groupByConcept":"Treatment start date",
-                    "formNames": [
-                        "Malaria"
-                    ],
+            "malaria": {
+                "title": "Malaria",
+                "type": "obsToObsFlowSheet",
+                "displayType": "Full-Page",
+                "displayOrder": 26,
+                "dashboardConfig": {
+                    "groupByConcept": "Malaria, Treatment Start Date",
+                    "templateName": "Malaria",
                     "conceptNames": [
-                        "Rapid test for malaria",
-                        "Malaria risk",
-                        "Malaria, Source",
-                        "Problem severity"
+                        "Malaria, Parents Name",
+                        "Malaria, drug regimen",
+                        "Malaria, Malaria Type",
+                        "Malaria, Source"
                     ]
                 }
             },
-            "Chronic Treatment Chart":{  
-                "displayType":"Full-Page",
-                "title":"Chronic Treatment Chart",
-                "type":"chronicTreatmentChart",
-                "dashboardConfig":{  
-                    "drugs":[  
-
-                    ]
+            "Chronic Treatment Chart": {
+                "displayType": "Full-Page",
+                "title": "Chronic Treatment Chart",
+                "type": "chronicTreatmentChart",
+                "dashboardConfig": {
+                    "drugs": []
                 },
-                "expandedViewConfig":{  
-                    "drugs":[  
-
-                    ]
+                "expandedViewConfig": {
+                    "drugs": []
                 }
             }
         }

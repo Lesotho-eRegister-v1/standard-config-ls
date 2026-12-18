@@ -31,13 +31,28 @@
         "order": 1,
         "requiredPrivilege": "View Patients"
     },
-    "registrationSecondPage":{
-        "id": "bahmni.registration.conceptSetGroup.registrationSecondPage",
+    "nutritionalValues":{
+        "id": "bahmni.registration.conceptSetGroup.nutritionalLevels",
+        "extensionPointId": "org.bahmni.registration.conceptSetGroup.observations",
+        "type": "config",
+        "extensionParams": {
+            "conceptName": "Nutritional Values",
+            "translationKey": "NUTRITIONAL_VALUES_LOCALE_KEY",
+            "conceptNames": ["Height", "Weight", "BMI Data", "BMI Status Data", "TB Status", "TB Suspect signs"],
+            "required":true,
+            "showLatest": true
+        },
+        "order": 1,
+        "requiredPrivilege": "Edit Visits"
+    },
+    "nutritionalValue":{
+        "id": "bahmni.registration.conceptSetGroup.nutritionalValue",
         "extensionPointId": "org.bahmni.registration.conceptSetGroup.observations",
         "type": "forms",
         "extensionParams": {
-            "formName": "Registration Details",
-            "conceptNames": ["Height (cm)","Weight (Kg)","Body mass index","BMI Status"],
+            "formName": "Nutritional Values",
+            "conceptNames": ["Height", "Weight", "BMI Data", "BMI Status Data"],
+            "required":true,
             "showLatest": true
         },
         "order": 3,

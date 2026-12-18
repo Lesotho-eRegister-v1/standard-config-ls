@@ -29,15 +29,19 @@
                 "additionalPatientInformation": {
                     "title": "Additional Patient Information",
                     "attributes": [
-                        "primaryContact",
-                        "saphoneNumber",
+                        "distanceFromCenter",
                         "isUrban",
+                        "cluster",
+                        "RationCard",
+                        "familyIncome",
+                        "debt",
+                        "cluster",
                         "email"
                     ]
                 },
                 "hidden": {
                     "attributes": [
-                        "isUrban"
+                        "primaryContact"
                     ]
                 },
                 "defaults":  {
@@ -45,7 +49,6 @@
                     "landHolding": 2
                 }
             },
-            "hideFormName": true,
             "addressHierarchy": {
                 "showAddressFieldsTopDown": false,
                 "strictAutocompleteFromLevel": "stateProvince"
@@ -55,9 +58,9 @@
                 "Parent":"patient"
             },
 
-            "autoCompleteFields":["familyName"],
-            "defaultIdentifierPrefix": "GAN",
-            "defaultVisitType": "OPD Acute Episodic",
+            "autoCompleteFields":["familyName", "caste"],
+            "defaultIdentifierPrefix": "T8037",
+            "defaultVisitType": "ARV Drug Pickup",
             "searchByIdForwardUrl": "/patient/{{patientUuid}}",
             "showMiddleName": true,
             "showLastName": true,
@@ -65,7 +68,6 @@
             "patientNameDisplayOrder": ["firstName", "middleName", "lastName"],
             "showSaveConfirmDialog": false,
             "showBirthTime": true,
-            "showEnterID":false,
             "showCasteSameAsLastNameCheckbox": false,
             "printOptions": [
                 {
@@ -95,7 +97,7 @@
                     "label": "Fee"
                 },
                 "FHS": {
-                    "buttonSelect": true
+                    "buttonSelect": false
                 },
                 "defaults":{
                     "FHS": "Present"
@@ -108,20 +110,34 @@
                 "middleName" : {"pattern" : "[a-zA-Z]{0,}", "errorMessage" : "The Middle name should contain only alphabets without space."},
                 "address1":{"pattern":"^[a-zA-Z0-9\\s'\\-\\/]{1,}", "errorMessage":"Only Alphanumerics and following special characters are allowed. Special characters - [ '-/]"},
                 "address2":{"pattern":"^[a-zA-Z0-9\\s,'\\-.\\/]{1,}", "errorMessage":"Only Alphanumerics and following special characters are allowed. Special characters - [ ,'-./]"},
-                "cityVillage":{"pattern":"^[a-zA-Z0-9\\s,'\\-.\\/]{2,}", "errorMessage":"Only Alphanumerics and following special characters are allowed. Special characters - [ ,'-./]"},
-                "primaryContact":{"pattern":"[0-9]{8}", "errorMessage":"Should be 8 characters"},
-                "saphoneNumber":{"pattern":"27[0-9]{9}", "errorMessage":"Should be 11 characters starting with 27 as the country code"}
+                "cityVillage":{"pattern":"^[a-zA-Z0-9\\s,'\\-.\\/]{2,}", "errorMessage":"Only Alphanumerics and following special characters are allowed. Special characters - [ ,'-./]"}
             },
             "patientSearch": {
-                "customAttributes": {
-                    "label": "Relative/Phone",
-                    "placeholder": "Relative/phone/address",
-                    "fields": ["phoneNumber","alternatePhoneNumber","primaryContact","saphoneNumber","givenNameLocal","familyNameLocal","middleNameLocal","extraAddressInfo"]
-                }
+                "address": {
+                "label": "Village",
+                "placeholder": "Enter village name",
+                "field": "city_village"
             },
+            "customAttributes": {
+                "label": "Relative/Phone",
+                "placeholder": "Relative or phone number",
+                "fields": [
+                    "primaryRelative",
+                    "telephoneNumber",
+                    "primaryContact",
+                    "saphoneNumber",
+                    "givenNameLocal",
+                    "familyNameLocal",
+                    "middleNameLocal",
+                    "extraAddressInfo",
+                    "mothersMaidenSurname"
+                ]
+            },
+            "searchByPatientIdentifier": true,
             "addressHierarchy": {
                 "showAddressFieldsTopDown": false,
                 "strictAutocompleteFromLevel": "postalCode"
             }
         }
+    }
 }

@@ -22,6 +22,17 @@
     "order": 2,
     "requiredPrivilege": "app:clinical:diagnosisTab"
   },
+  "disposition": {
+    "id": "bahmni.clinical.consultation.disposition",
+    "extensionPointId": "org.bahmni.clinical.consultation.board",
+    "type": "link",
+    "label": "Disposition",
+    "translationKey":"DISPOSITION_BOARD_LABEL_KEY",
+    "url": "disposition",
+    "icon": "fa-user-md",
+    "order": 3,
+    "requiredPrivilege": "app:clinical:dispositionTab"
+  },
   "consultationSummary": {
     "id": "bahmni.clinical.consultation.summary",
     "extensionPointId": "org.bahmni.clinical.consultation.board",
@@ -48,24 +59,11 @@
     "extensionPointId": "org.bahmni.patient.search",
     "type": "config",
     "extensionParams": {
-      "searchHandler": "emrapi.sqlSearch.activePatients",
+      "searchHandler": "emrapi.sqlSearch.queue.activePatients",
       "translationKey": "MODULE_LABEL_ACTIVE_KEY",
       "forwardUrl": "#/default/patient/{{patientUuid}}/dashboard"
     },
     "label": "Active",
-    "order": 1,
-    "requiredPrivilege": "app:clinical"
-  },
-  "bahmniNewClinicalPatientsSearchAllActivePatients": {
-    "id": "bahmni.clinical.patients.search.allActivePatientsNew",
-    "extensionPointId": "org.bahmni.patient.search",
-    "type": "config",
-    "extensionParams": {
-      "searchHandler": "emrapi.sqlSearch.activePatients",
-      "translationKey": "MODULE_LABEL_ACTIVE_NEW_KEY",
-      "forwardUrl": "/bahmni-new/clinical/{{patientUuid}}"
-    },
-    "label": "New - Active",
     "order": 1,
     "requiredPrivilege": "app:clinical"
   },
@@ -100,7 +98,7 @@
     "extensionPointId": "org.bahmni.patient.search",
     "type": "config",
     "extensionParams": {
-      "searchHandler": "emrapi.sqlSearch.activePatientsByProvider",
+      "searchHandler": "emrapi.sqlSearch.queue.activePatientsByProvider",
       "translationKey": "MODULE_LABEL_MY_PATIENTS_KEY",
       "forwardUrl": "#/default/patient/{{patientUuid}}/dashboard"
     },
@@ -113,7 +111,7 @@
     "extensionPointId": "org.bahmni.patient.search",
     "type": "config",
     "extensionParams": {
-      "searchHandler": "emrapi.sqlSearch.activePatientsByProvider",
+      "searchHandler": "emrapi.sqlSearch.queue.activePatientsByProvider",
       "translationKey": "MODULE_LABEL_OPD_1_KEY",
       "forwardUrl": "#/default/patient/{{patientUuid}}/consultationContext"
     },
@@ -126,7 +124,7 @@
     "extensionPointId": "org.bahmni.patient.search",
     "type": "config",
     "extensionParams": {
-      "searchHandler": "emrapi.sqlSearch.activePatientsByLocation",
+      "searchHandler": "emrapi.sqlSearch.queue.activePatientsByLocation",
       "translationKey": "MODULE_LABEL_ACTIVE_PATIENTS_BY_LOCATION",
       "forwardUrl": "#/default/patient/{{patientUuid}}/dashboard"
     },
@@ -141,18 +139,6 @@
     "extensionParams": {
       "translationKey": "MODULE_LABEL_ALL_KEY",
       "forwardUrl": "#/default/patient/{{patientUuid}}/dashboard"
-    },
-    "label": "All",
-    "order": 5,
-    "requiredPrivilege": "app:clinical"
-  },
-  "bahmniNewClinicalPatientsSearchAllPatients": {
-    "id": "bahmni.clinical.patients.search.newallPatients",
-    "extensionPointId": "org.bahmni.patient.search",
-    "type": "config",
-    "extensionParams": {
-      "translationKey": "MODULE_LABEL_ALL_NEW_KEY",
-      "forwardUrl": "/bahmni-new/clinical/{{patientUuid}}"
     },
     "label": "All",
     "order": 5,
@@ -274,5 +260,16 @@
     "icon": "icon-user-md",
     "order": 6,
     "requiredPrivilege": "app:clinical:ordersTab"
+  },
+  "bahmniClinicalConsultationBacteriology": {
+    "id": "bahmni.clinical.consultation.bacteriology",
+    "extensionPointId": "org.bahmni.clinical.consultation.board",
+    "type": "link",
+    "label": "Bacteriology",
+    "translationKey":"BACTERIOLOGY_BOARD_LABEL_KEY",
+    "url": "bacteriology",
+    "icon": "icon-user-md",
+    "order": 7,
+    "requiredPrivilege": "app:clinical:bacteriologyTab"
   }
 }
