@@ -25,15 +25,8 @@ FROM (
         AND pi.preferred = 1
         AND pi.voided = 0
 
-   -- HIV Testing and Counseling Intake Template
-    JOIN obs htc 
-        ON htc.person_id = p.person_id
-        AND htc.concept_id = 2386
-        AND htc.voided = 0
-
     JOIN obs o_post_test 
         ON o_post_test.person_id = p.person_id
-        AND o_post_test.obs_group_id = htc.obs_id
         AND o_post_test.concept_id = 2385
         AND o_post_test.voided = 0    
 
@@ -117,15 +110,8 @@ FROM (
         AND pi.preferred = 1
         AND pi.voided = 0
 
-    -- HIV Testing and Counseling Intake Template
-    JOIN obs htc 
-        ON htc.person_id = p.person_id
-        AND htc.concept_id = 2386
-        AND htc.voided = 0
-
     JOIN obs o_post_test 
         ON o_post_test.person_id = p.person_id
-        AND o_post_test.obs_group_id = htc.obs_id
         AND o_post_test.concept_id = 2385
         AND o_post_test.voided = 0    
 
